@@ -56,3 +56,34 @@ def min_value(state, alpha, beta):
         beta = min(beta, v)
 
     return v
+
+# ---------------- Sample game tree ----------------
+# MAX at the root, MIN at the next level, numbers are leaf utilities.
+tree = {
+    'A': ['B', 'C', 'D'],
+    'B': [3, 12, 8],
+    'C': [2, 4, 6],
+    'D': [14, 5, 2]
+}
+
+
+def terminal_test(state):
+    return isinstance(state, int)
+
+
+def utility(state):
+    return state
+
+
+def actions(state):
+    return range(len(tree[state]))
+
+
+def result(state, action):
+    return tree[state][action]
+
+
+best = alpha_beta_search('A')
+print("Game tree:", tree)
+print("Best move for MAX from root A:", tree['A'][best])
+print("Minimax value of root:", max_value('A', -math.inf, math.inf))
